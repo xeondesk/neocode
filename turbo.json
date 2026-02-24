@@ -3,6 +3,16 @@
   "globalEnv": ["CI", "NEOCODE_DISABLE_SHARE"],
   "globalPassThroughEnv": ["CI", "NEOCODE_DISABLE_SHARE"],
   "tasks": {
+    "lint:repo": {
+      "outputs": [],
+      "inputs": ["apps/*/package.json", "apps/*/*/package.json", "packages/*/package.json"],
+      "cache": false
+    },
+    "//#lint:repo": {
+      "dependsOn": [],
+      "outputs": [],
+      "inputs": ["apps/*/package.json", "apps/*/*/package.json", "packages/*/package.json"]
+    },
     "typecheck": {
       "dependsOn": ["^build"]
     },
@@ -10,7 +20,7 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "neocode#test": {
+    "cli#test": {
       "dependsOn": ["^build"],
       "outputs": []
     },

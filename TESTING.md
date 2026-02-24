@@ -23,7 +23,7 @@ bun run typecheck
 
 ```bash
 # Navigate to package
-cd packages/neocode
+cd apps/cli
 
 # Run all tests
 bun test
@@ -43,7 +43,7 @@ bun test --coverage
 ### Directory Organization
 
 ```
-packages/neocode/test/
+apps/cli/test/
 ├── acp/              # Agent Client Protocol tests
 ├── agent/            # Agent functionality tests
 ├── cli/              # Command-line interface tests

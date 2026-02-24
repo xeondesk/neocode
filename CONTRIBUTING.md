@@ -36,7 +36,7 @@ Want to take on an issue? Leave a comment and a maintainer may assign it to you 
 
 ### Running against a different directory
 
-By default, `bun dev` runs NeoCode in the `packages/neocode` directory. To run it against a different directory or repository:
+By default, `bun dev` runs NeoCode in the `apps/cli` directory. To run it against a different directory or repository:
 
 ```bash
 bun dev <directory>
@@ -53,20 +53,20 @@ bun dev .
 To compile a standalone executable:
 
 ```bash
-./packages/neocode/script/build.ts --single
+./apps/cli/script/build.ts --single
 ```
 
 Then run it with:
 
 ```bash
-./packages/neocode/dist/neocode-<platform>/bin/neocode
+./apps/cli/dist/neocode-<platform>/bin/neocode
 ```
 
 Replace `<platform>` with your platform (e.g., `darwin-arm64`, `linux-x64`).
 
 - Core pieces:
-  - `packages/neocode`: NeoCode core business logic & server.
-  - `packages/neocode/src/cli/cmd/tui/`: The TUI code, written in SolidJS with [opentui](https://github.com/sst/opentui)
+  - `apps/cli`: NeoCode core business logic & server.
+  - `apps/cli/src/cli/cmd/tui/`: The TUI code, written in SolidJS with [opentui](https://github.com/sst/opentui)
   - `packages/app`: The shared web UI components, written in SolidJS
   - `packages/desktop`: The native desktop app, built with Tauri (wraps `packages/app`)
   - `packages/plugin`: Source for `@neocode-ai/plugin`
@@ -146,7 +146,7 @@ This runs `bun run --cwd packages/desktop build` automatically via Tauri’s `be
 > Running the desktop app requires additional Tauri dependencies (Rust toolchain, platform-specific libraries). See the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for setup instructions.
 
 > [!NOTE]
-> If you make changes to the API or SDK (e.g. `packages/neocode/src/server/server.ts`), run `./script/generate.ts` to regenerate the SDK and related files.
+> If you make changes to the API or SDK (e.g. `apps/cli/src/server/server.ts`), run `./script/generate.ts` to regenerate the SDK and related files.
 
 Please try to follow the [style guide](./AGENTS.md)
 
@@ -162,9 +162,9 @@ Caveats:
 - If you want to run the NeoCode TUI and have breakpoints triggered in the server code, you might need to run `bun dev spawn` instead of
   the usual `bun dev`. This is because `bun dev` runs the server in a worker thread and breakpoints might not work there.
 - If `spawn` does not work for you, you can debug the server separately:
-  - Debug server: `bun run --inspect=ws://localhost:6499/ --cwd packages/neocode ./src/index.ts serve --port 4096`,
+  - Debug server: `bun run --inspect=ws://localhost:6499/ --cwd apps/cli ./src/index.ts serve --port 4096`,
     then attach TUI with `neocode attach http://localhost:4096`
-  - Debug TUI: `bun run --inspect=ws://localhost:6499/ --cwd packages/neocode --conditions=browser ./src/index.ts`
+  - Debug TUI: `bun run --inspect=ws://localhost:6499/ --cwd apps/cli --conditions=browser ./src/index.ts`
 
 Other tips and tricks:
 

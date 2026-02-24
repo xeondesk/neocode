@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "name": "@neocode-ai/constants",
+  "version": "1.0.4",
+  "types": "dist/index.d.ts",
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@neocode-ai/tsconfig": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

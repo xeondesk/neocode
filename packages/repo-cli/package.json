@@ -1,0 +1,19 @@
+{
+  "name": "@neocode-ai/repo-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "repo-cli": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:"
+  }
+}

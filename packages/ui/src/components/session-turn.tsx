@@ -2,8 +2,8 @@ import { AssistantMessage, type FileDiff, Message as MessageType, Part as PartTy
 import { useData } from "../context"
 import { useDiffComponent } from "../context/diff"
 
-import { Binary } from "@neocode-ai/util/binary"
-import { getDirectory, getFilename } from "@neocode-ai/util/path"
+import { Binary } from "@neocode-ai/core/binary"
+import { getDirectory, getFilename } from "@neocode-ai/core/path"
 import { createEffect, createMemo, createSignal, For, on, ParentProps, Show } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import { AssistantParts, Message } from "./message-part"

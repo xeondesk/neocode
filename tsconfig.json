@@ -1,5 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "@tsconfig/bun/tsconfig.json",
-  "compilerOptions": {}
+  "extends": "./packages/config/bun.json",
+  "compilerOptions": {
+    "paths": {
+      "@neocode-ai/*": ["./*"]
+    }
+  }
 }

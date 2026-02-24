@@ -1,0 +1,14 @@
+{
+  "name": "@neocode-ai/tsconfig",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base": "./base.json",
+    "./solid": "./solid.json",
+    "./bun": "./bun.json"
+  },
+  "dependencies": {
+    "@tsconfig/bun": "catalog:"
+  }
+}

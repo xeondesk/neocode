@@ -1,0 +1,21 @@
+{
+  "name": "@neocode-ai/types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "@neocode-ai/tsconfig": "workspace:*",
+    "@types/bun": "catalog:"
+  }
+}
