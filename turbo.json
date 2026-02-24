@@ -1,32 +1,42 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+
   "globalEnv": ["CI", "NEOCODE_DISABLE_SHARE"],
   "globalPassThroughEnv": ["CI", "NEOCODE_DISABLE_SHARE"],
+
   "tasks": {
-    "lint:repo": {
-      "outputs": [],
-      "inputs": ["apps/*/package.json", "apps/*/*/package.json", "packages/*/package.json"],
-      "cache": false
-    },
-    "//#lint:repo": {
-      "dependsOn": [],
-      "outputs": [],
-      "inputs": ["apps/*/package.json", "apps/*/*/package.json", "packages/*/package.json"]
-    },
-    "typecheck": {
-      "dependsOn": ["^build"]
-    },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+
+      "outputs": [
+        "dist/**",
+        ".output/**",
+        ".solid/**",
+        "build/**"
+      ],
+
+      "inputs": [
+        "src/**",
+        "app/**",
+        "components/**",
+        "vite.config.*",
+        "tsconfig.json",
+        ".env*"
+      ],
+
+      "env": ["NODE_OPTIONS"]
     },
-    "cli#test": {
-      "dependsOn": ["^build"],
-      "outputs": []
+
+    "dev": {
+      "cache": false
     },
-    "@neocode-ai/app#test": {
-      "dependsOn": ["^build"],
-      "outputs": []
+
+    "test": {},
+
+    "lint": {},
+
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
     }
   }
 }

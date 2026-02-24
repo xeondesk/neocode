@@ -101,7 +101,7 @@ const LAYERS = {
   services: ["console-core", "console-function", "console-mail", "console-resource"],
   function: ["function"],
   script: ["script"],
-  plugin: ["plugin-api"],
+  plugin: ["plugin"],
   app: ["app", "desktop", "web", "enterprise", "console-app"],
   runtime: ["cli", "neocode"],
 }

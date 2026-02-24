@@ -212,7 +212,7 @@ export default function () {
           return (
             <>
               <Show when={info().title}>
-                <Title>{info().title} | NeoCode</Title>
+                <Title>{info().title} | OpenCode</Title>
               </Show>
               <Meta name="description" content="neocode - The AI coding agent built for the terminal." />
               <Meta property="og:image" content={ogImage()} />
@@ -324,7 +324,7 @@ export default function () {
                               <div class="flex gap-3 items-center">
                                 <IconButton
                                   as={"a"}
-                                  href="https://github.com/khulnasoftco/neocode"
+                                  href="https://github.com/anomalyco/neocode"
                                   target="_blank"
                                   icon="github"
                                   variant="ghost"

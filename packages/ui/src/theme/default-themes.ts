@@ -1,6 +1,6 @@
 import type { DesktopTheme } from "./types"
 import oc1ThemeJson from "./themes/neocode-1.json"
-import oc2ThemeJson from "./themes/oc-2.json"
+import oc2ThemeJson from "./themes/neocode-2.json"
 import tokyoThemeJson from "./themes/tokyonight.json"
 import draculaThemeJson from "./themes/dracula.json"
 import monokaiThemeJson from "./themes/monokai.json"
@@ -35,7 +35,7 @@ export const auraTheme = auraThemeJson as DesktopTheme
 
 export const DEFAULT_THEMES: Record<string, DesktopTheme> = {
   "neocode-1": oc1Theme,
-  "oc-2": oc2Theme,
+  "neocode-2": oc2Theme,
   aura: auraTheme,
   ayu: ayuTheme,
   carbonfox: carbonfoxTheme,

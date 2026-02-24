@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@neocode-ai/plugin-api",
+  "name": "@neocode-ai/plugin",
   "version": "1.1.1",
   "type": "module",
   "license": "MIT",
